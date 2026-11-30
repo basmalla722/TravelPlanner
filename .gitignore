@@ -6,3 +6,5 @@ __pycache__/
 credentials.json
 service_account.json
 .pytest_cache/
+.env
+credentials.json
