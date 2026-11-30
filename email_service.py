@@ -14,7 +14,7 @@ def send_itinerary_email(to, html):
     message = EmailMessage()
 
     message["Subject"] = "Your SmartTour AI Itinerary"
-    message["From"] = EMAIL_USER
+    message["From"] = f"SmartTour AI <{EMAIL_USER}>"
     message["To"] = to
 
     message.set_content(html_to_text(html))
