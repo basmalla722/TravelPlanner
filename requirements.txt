@@ -6,5 +6,3 @@ gspread
 google-auth
 pytest
 beautifulsoup4
-fastapi
-uvicorn[standard]
