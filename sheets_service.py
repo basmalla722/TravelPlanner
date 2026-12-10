@@ -1,4 +1,6 @@
 from datetime import datetime
+import json
+import os
 
 import gspread
 
@@ -67,13 +69,17 @@ def _format_sheet(sheet) -> None:
 
 def append_trip(trip: TripRequest, plain_text: str) -> None:
     """Save the trip request and plain-text itinerary as a new row."""
-    if not SHEET_ID or not GOOGLE_CREDENTIALS:
-        raise EnvironmentError(
-            "SHEET_ID or GOOGLE_CREDENTIALS is not set in .env"
-        )
+    cloud_credentials = os.getenv("GOOGLE_CREDENTIALS_JSON", "").strip()
+    if not SHEET_ID:
+        raise EnvironmentError("SHEET_ID is missing")
+    if not cloud_credentials and not GOOGLE_CREDENTIALS:
+        raise EnvironmentError("Set GOOGLE_CREDENTIALS_JSON or GOOGLE_CREDENTIALS")
 
     try:
-        gc = gspread.service_account(filename=GOOGLE_CREDENTIALS)
+        if cloud_credentials:
+            gc = gspread.service_account_from_dict(json.loads(cloud_credentials))
+        else:
+            gc = gspread.service_account(filename=GOOGLE_CREDENTIALS)
         sheet = gc.open_by_key(SHEET_ID).sheet1
 
         # Add header row if the sheet is empty
