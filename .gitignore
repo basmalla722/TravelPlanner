@@ -8,3 +8,4 @@ service_account.json
 .pytest_cache/
 .env
 credentials.json
+app.log

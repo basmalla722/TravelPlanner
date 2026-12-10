@@ -515,6 +515,8 @@ if submitted:
 </div>
 """, unsafe_allow_html=True)
             if isinstance(result, dict):
+                for warning in result.get("warnings", []):  
+                    st.warning(warning) 
                 itinerary_html = result.get("html", "")
                 plain_text = result.get("plain_text", "")
                 if itinerary_html:
